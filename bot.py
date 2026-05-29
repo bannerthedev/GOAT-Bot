@@ -2,13 +2,17 @@ import asyncio
 import datetime
 import re
 from zoneinfo import ZoneInfo
+import os
+import dotenv
 
 import discord
 from discord import app_commands
 from discord.ext import commands
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # ============ CONFIG ============
-TOKEN = "MTUwODI5NzYwMzkyNDc1NDQ5Mw.GOoGqH.szY3WbMpX0uvhAu4j4_QR5irwCz8CidYPyXQ7M"
 GUILD_ID = 1507248694305751060
 
 # Roles
@@ -941,4 +945,4 @@ async def on_ready():
 
 
 # ---------- Run ----------
-bot.run(TOKEN)
+bot.run(os.getenv("TOKEN"))
